@@ -65,6 +65,7 @@
               {{ labelstudio_container_network }}
           register: labelstudio_network_deletion_result
           changed_when: labelstudio_container_network in labelstudio_network_deletion_result.stdout
+          failed_when: labelstudio_network_deletion_result.rc != 0 and 'not found' not in labelstudio_network_deletion_result.stderr
 
 - name: Check existence of Label Studio local data path
   ansible.builtin.stat:
