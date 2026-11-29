@@ -58,7 +58,7 @@
         name: "{{ labelstudio_container_network }}"
         driver: bridge
         driver_options: "{{ devture_systemd_docker_base_container_networks_driver_options }}"
-      register: labelstudio_network_creation_result
+      register: labelstudio_network_creation_result_ansible_module
 
     - name: Ensure Label Studio container network is created via ansible.builtin.command
       when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -68,9 +68,9 @@
           {% if devture_systemd_docker_base_ipv6_enabled %}--ipv6{% endif %}
           {{ devture_systemd_docker_base_container_networks_driver_options_string }}
           {{ labelstudio_container_network }}
-      register: labelstudio_network_creation_result
-      changed_when: labelstudio_network_creation_result.rc == 0
-      failed_when: labelstudio_network_creation_result.rc != 0 and 'already exists' not in labelstudio_network_creation_result.stderr
+      register: labelstudio_network_creation_result_command
+      changed_when: labelstudio_network_creation_result_command.rc == 0
+      failed_when: labelstudio_network_creation_result_command.rc != 0 and 'already exists' not in labelstudio_network_creation_result_command.stderr
 
 - name: Ensure Label Studio systemd service is present
   ansible.builtin.template:
