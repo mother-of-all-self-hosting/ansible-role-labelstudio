@@ -86,5 +86,7 @@
         labelstudio_support_files_result.changed | default(false)
         or labelstudio_container_image_pull_result_ansible_module.changed | default(false)
         or labelstudio_container_image_pull_result_command.changed | default(false)
+        or labelstudio_network_creation_result_ansible_module.changed | default(false)
+        or labelstudio_network_creation_result_command.changed | default(false)
         or labelstudio_systemd_service_result.changed | default(false)
       }}
