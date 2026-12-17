@@ -19,6 +19,8 @@ labelstudio_data_path: "{{ labelstudio_base_path }}/data"
 # renovate: datasource=docker depName=heartexlabs/label-studio versioning=semver
 labelstudio_version: 1.23.2
 
+labelstudio_architecture: amd64
+
 labelstudio_uid: ""
 labelstudio_gid: ""
 

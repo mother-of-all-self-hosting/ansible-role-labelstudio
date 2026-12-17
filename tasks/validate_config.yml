@@ -34,6 +34,13 @@
     - { "name": "labelstudio_environment_variables_username", when: "{{ labelstudio_environment_variables_disable_signup_without_link }}" }
     - { "name": "labelstudio_environment_variables_password", when: "{{ labelstudio_environment_variables_disable_signup_without_link }}" }
 
+- name: Fail if Label Studio architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ labelstudio_architecture }}`) which is not currently supported.
+      This Label Studio role also does not support self-building yet, so it's not possible to make use of it.
+  when: "labelstudio_architecture not in ['amd64', 'arm64']"
+
 - name: Fail if Label Studio database type is invalid
   ansible.builtin.fail:
     msg: >-
