@@ -20,6 +20,8 @@
     - { "old": "labelstudio_systemd_required_systemd_services_list_auto", "new": "labelstudio_systemd_required_services_list_auto" }
     - { "old": "labelstudio_systemd_required_systemd_services_list_custom", "new": "labelstudio_systemd_required_services_list_custom" }
     - { "old": "labelstudio_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "labelstudio_http_header_xss_protection", "new": "<removed> (deprecated; use labelstudio_http_header_content_security_policy instead)" }
+    - { "old": "labelstudio_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: Fail if required Label Studio settings not defined
   ansible.builtin.fail:
