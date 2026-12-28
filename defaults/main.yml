@@ -92,8 +92,8 @@ labelstudio_container_labels_traefik_middleware_basic_auth_users: ""
 
 # Controls whether a compression middleware will be injected into the middlewares list.
 # This compression middleware is supposed to be defined elsewhere (using labels or a File provider, etc.) and is merely referenced by this router.
-labelstudio_container_labels_traefik_compression_middleware_enabled: false
-labelstudio_container_labels_traefik_compression_middleware_name: ""
+labelstudio_container_labels_traefik_middleware_compression_enabled: false
+labelstudio_container_labels_traefik_middleware_compression_name: ""
 
 # Controls which additional headers to attach to all HTTP requests.
 # To add your own custom request headers, use `labelstudio_container_labels_traefik_additional_response_headers_custom`
